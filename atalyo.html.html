@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Etkileşimli Matematik Atölyesi</title>
+<meta name="claude:search" content="Dijital matematik sergisi için etkileşimli atölye sayfası. Kaydırıcılarla altın açı ve ayçiçeği spirali, Sierpinski üçgeni fraktalı ve dönme simetrili mandala çizilir. Her sekmede kısa matematiksel açıklama bulunur. Koyu ve açık temayı destekler.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1b2440;--mute:#55607d;--acc:#b86e0a;--line:#e3dccb;--stage:#0f1630;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a33;--card:#1b2547;--ink:#f3efe6;--mute:#aab3cf;--acc:#f2a541;--line:#2d3a66}}
+:root[data-theme="dark"]{--bg:#121a33;--card:#1b2547;--ink:#f3efe6;--mute:#aab3cf;--acc:#f2a541;--line:#2d3a66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55}
+header{padding:40px 20px 16px;text-align:center;max-width:720px;margin:0 auto}
+.tag{color:var(--acc);font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin:8px 0 10px}
+header p{color:var(--mute);margin:0;font-size:16px}
+main{max-width:720px;margin:0 auto;padding:8px 16px 48px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto}
+.tabs button{flex:1;min-width:max-content;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#14213d}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage{background:var(--stage)}
+.stage svg{display:block;width:100%;height:auto;max-height:70vh}
+.ctl{padding:16px 20px 4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:4px}
+.ctl output{color:var(--acc);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
+.row{display:flex;gap:8px;padding:0 20px 8px;flex-wrap:wrap}
+.row button{padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+.note{padding:8px 20px 22px;color:var(--mute);font-size:15px}
+.note b{color:var(--ink)}
+.refs{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.refs h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}.refs ul{margin:0;padding:0;list-style:none}.refs li{padding-left:1.6em;text-indent:-1.6em;margin:0 0 6px;overflow-wrap:anywhere}
+.refs{padding:0 20px 20px;margin-top:0;border-top:0}
+[hidden]{display:none!important}
+</style></head><body>
+<header><div class="tag">Dijital Matematik Sergisi</div><h1>Etkileşimli Matematik Atölyesi</h1><p>Kaydırıcıları oynat, matematiğin deseni nasıl değiştirdiğini kendin gör.</p></header>
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" id="t0" aria-selected="true" aria-controls="p0">Altın açı</button>
+<button role="tab" id="t1" aria-selected="false" aria-controls="p1">Fraktal</button>
+<button role="tab" id="t2" aria-selected="false" aria-controls="p2">Simetri</button>
+</div>
+<section class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
+<div class="stage" id="s0"></div>
+<div class="ctl"><label for="a0">Dönme açısı <output id="o0"></output></label><input id="a0" type="range" min="90" max="180" step="0.001" value="137.508"></div>
+<div class="ctl"><label for="n0">Tohum sayısı <output id="m0"></output></label><input id="n0" type="range" min="100" max="1500" step="10" value="700"></div>
+<div class="row"><button id="g0">Altın açıya getir (137,508°)</button><button id="h0">Kare yapan açı (90°)</button></div>
+<div class="note"><b>Ne görüyorsun?</b> Her tohum bir öncekinden aynı açıyla dönülerek yerleşir. Altın açıda tohumlar boşluk bırakmadan dizilir ve ardışık Fibonacci sayıları kadar spiral oluşur. Açıyı biraz bozunca düz çizgiler ve boşluklar belirir.</div>
+<div class="refs"><h3>Kaynakça</h3><ul><li>Douady, S., & Couder, Y. (1992). Phyllotaxis as a physical self-organized growth process. <i>Physical Review Letters, 68</i>(13), 2098–2101.</li><li>Livio, M. (2002). <i>The golden ratio: The story of phi, the world's most astonishing number</i>. Broadway Books.</li><li>Prusinkiewicz, P., & Lindenmayer, A. (1990). <i>The algorithmic beauty of plants</i>. Springer.</li><li>Vogel, H. (1979). A better way to construct the sunflower head. <i>Mathematical Biosciences, 44</i>(3–4), 179–189.</li></ul></div>
+</section>
+<section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+<div class="stage" id="s1"></div>
+<div class="ctl"><label for="d1">Adım sayısı <output id="o1"></output></label><input id="d1" type="range" min="0" max="7" step="1" value="5"></div>
+<div class="note" id="n1"></div>
+<div class="refs"><h3>Kaynakça</h3><ul><li>Falconer, K. (2014). <i>Fractal geometry: Mathematical foundations and applications</i> (3rd ed.). Wiley.</li><li>Mandelbrot, B. B. (1982). <i>The fractal geometry of nature</i>. W. H. Freeman.</li><li>Sierpiński, W. (1915). Sur une courbe dont tout point est un point de ramification. <i>Comptes Rendus de l'Académie des Sciences de Paris, 160</i>, 302–305.</li></ul></div>
+</section>
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="stage" id="s2"></div>
+<div class="ctl"><label for="k2">Kol sayısı <output id="o2"></output></label><input id="k2" type="range" min="3" max="24" step="1" value="12"></div>
+<div class="ctl"><label for="c2">Renk tonu <output id="oc2"></output></label><input id="c2" type="range" min="0" max="360" step="1" value="30"></div>
+<div class="note" id="n2"></div>
+<div class="refs"><h3>Kaynakça</h3><ul><li>Armstrong, M. A. (1988). <i>Groups and symmetry</i>. Springer.</li><li>Weyl, H. (1952). <i>Symmetry</i>. Princeton University Press.</li></ul></div>
+</section>
+</main>
+<script>
+(function(){
+function $(i){return document.getElementById(i);}
+function svg(x){return '<svg viewBox="0 0 400 400" role="img" aria-label="Matematiksel desen">'+x+'</svg>';}
+function drawSpiral(){
+var ang=parseFloat($('a0').value),N=parseInt($('n0').value,10),k=ang*Math.PI/180,s='';
+for(var n=1;n<=N;n++){var a=n*k,r=190*Math.sqrt(n/N)*0.98;
+s+='<circle cx="'+(200+r*Math.cos(a)).toFixed(1)+'" cy="'+(200+r*Math.sin(a)).toFixed(1)+'" r="'+(1.4+3.2*n/N).toFixed(1)+'" fill="hsl('+((n/N*300+20)%360).toFixed(0)+',80%,60%)"/>';}
+$('s0').innerHTML=svg(s);$('o0').textContent=ang.toFixed(3).replace('.',',')+'°';$('m0').textContent=N;}
+function tri(x,y,z,d){if(d==0)return '<polygon points="'+x+','+y+' '+(x+z)+','+y+' '+(x+z/2)+','+(y-z*0.866)+'"/>';
+return tri(x,y,z/2,d-1)+tri(x+z/2,y,z/2,d-1)+tri(x+z/4,y-z*0.433,z/2,d-1);}
+function drawFractal(){
+var d=parseInt($('d1').value,10);
+$('s1').innerHTML=svg('<g fill="#f2a541">'+tri(20,360,360,d)+'</g>');
+$('o1').textContent=d;
+$('n1').innerHTML='<b>Ne görüyorsun?</b> Her adımda üçgen sayısı 3 katına çıkar. Şu an <b>'+Math.pow(3,d).toLocaleString('tr-TR')+'</b> küçük üçgen var, toplam alan ise her adımda 3/4 ile çarpılır. Adım sonsuza giderken alan sıfıra yaklaşır ama desen yok olmaz: bu bir fraktaldır.';}
+function drawMandala(){
+var k=parseInt($('k2').value,10),h=parseInt($('c2').value,10),m='',st=360/k;
+for(var i=0;i<k;i++){m+='<g transform="rotate('+(i*st).toFixed(2)+' 200 200)"><path d="M200 200C165 150 165 85 200 35C235 85 235 150 200 200Z" fill="hsl('+((h+i*st)%360).toFixed(0)+',75%,58%)" fill-opacity=".55" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></g>';}
+for(var j=0;j<k;j++){m+='<g transform="rotate('+(j*st+st/2).toFixed(2)+' 200 200)"><path d="M200 200C180 170 180 130 200 95C220 130 220 170 200 200Z" fill="hsl('+((h+j*st+st/2)%360).toFixed(0)+',85%,65%)" fill-opacity=".8"/></g>';}
+$('s2').innerHTML=svg(m);$('o2').textContent=k;$('oc2').textContent=h+'°';
+$('n2').innerHTML='<b>Ne görüyorsun?</b> Tek bir yaprak şekli 360° ÷ '+k+' = <b>'+st.toFixed(1).replace('.',',')+'°</b> aralıkla '+k+' kez döndürüldü. Bu, '+k+' katlı dönme simetrisidir. İç katman yarım adım kaydırıldı.';}
+['a0','n0'].forEach(function(i){$(i).addEventListener('input',drawSpiral);});
+$('g0').onclick=function(){$('a0').value='137.508';drawSpiral();};
+$('h0').onclick=function(){$('a0').value='90';drawSpiral();};
+$('d1').addEventListener('input',drawFractal);
+['k2','c2'].forEach(function(i){$(i).addEventListener('input',drawMandala);});
+var draw=[drawSpiral,drawFractal,drawMandala];
+function show(n){for(var i=0;i<3;i++){$('t'+i).setAttribute('aria-selected',i==n?'true':'false');$('p'+i).hidden=(i!=n);}draw[n]();}
+for(var i=0;i<3;i++){(function(n){$('t'+n).onclick=function(){show(n);};})(i);}
+show(0);
+})();
+</script></body></html>
